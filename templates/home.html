@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дырявый Котёл — Паб и Гостиница | Лондон</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Фон из папки static/img/ (замените tavern-bg.jpg на своё имя файла) -->
+    <div class="background-overlay" style="background-image: url('{% static 'img/tavern-bg.jpg' %}');"></div>
+
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+        <!-- Слева: кнопка меню -->
+        <button class="hamburger-btn" id="menuToggle" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- По центру: название -->
+        <h1 class="top-title">Дырявый Котёл</h1>
+
+        <!-- Справа вверху: кнопки действий и подпись -->
+        <div class="top-actions">
+            <a href="#rooms" class="btn-primary btn-small">Забронировать комнату</a>
+            <a href="#menu" class="btn-secondary btn-small">Посмотреть меню</a>
+            <span class="header-logo">The Leaky Cauldron • Est. 1500</span>
+        </div>
+    </header>
+
+    <!-- Боковое меню -->
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Навигация</span>
+            <button class="close-btn" id="menuClose" aria-label="Закрыть меню">&times;</button>
+        </div>
+
+        <nav class="drawer-nav">
+            <ul>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#rooms">Комнаты в гостинице</a></li>
+                <li><a href="#bar">Бар</a></li>
+                <li><a href="#events">Афиша</a></li>
+                <li><a href="#portal" class="portal-link">Портал ✦</a></li>
+            </ul>
+        </nav>
+
+        <div class="drawer-auth">
+            <p class="auth-caption">Книга постояльцев</p>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-target="loginForm">Вход</button>
+                <button class="tab-btn" data-target="registerForm">Регистрация</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active" action="/login/" method="POST">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Имя волшебника или email" required>
+                <input type="password" name="password" placeholder="Тайный пароль" required>
+                <button type="submit" class="btn-brass">Войти в таверну</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" action="/register/" method="POST">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Придумайте имя" required>
+                <input type="email" name="email" placeholder="Совиная почта (Email)" required>
+                <input type="password" name="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-brass">Записаться в книгу</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Центральная часть: разделена на несколько блоков -->
+    <main class="hero-content">
+        <div class="center-blocks">
+
+            <!-- Блок 1: основная информация -->
+            <section class="info-card">
+                <p class="subtitle">Чаринг-Кросс-Роуд, Лондон</p>
+                <div class="divider"><span>❖</span></div>
+                <p class="description">
+                    Старейший паб, уютный постоялый двор и тайный проход в Косой переулок.
+                    Согрейтесь кружкой сливочного пива у очага.
+                </p>
+            </section>
+
+            <!-- Блок 2: комнаты -->
+            <section class="info-card" id="rooms">
+                <h2 class="card-title">Комнаты</h2>
+                <p class="description">
+                    Уютные номера с видом на старый Лондон. Снимите комнату на ночь или на неделю.
+                </p>
+            </section>
+
+            <!-- Блок 3: меню и бар -->
+            <section class="info-card" id="menu">
+                <h2 class="card-title">Меню и бар</h2>
+                <p class="description">
+                    Сливочное пиво, огневиски и традиционные английские блюда у камина.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Скрипты -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
